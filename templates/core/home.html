@@ -1,0 +1,66 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<header class="bg-dark text-white text-center py-5" style="background: url('https://source.unsplash.com/1600x900/?catering,waiter') no-repeat center center; background-size: cover;">
+    <div class="container py-5" style="background-color: rgba(0,0,0,0.6); border-radius: 10px;">
+        <h1 class="display-4 fw-bold">Serviço de Garçom Premium</h1>
+        <p class="lead mb-4">Elegância e profissionalismo para tornar seu evento inesquecível.</p>
+        <a href="#orcamento" class="btn btn-lg btn-warning fw-bold">Solicitar Orçamento Grátis</a>
+    </div>
+</header>
+
+<section id="servicos" class="py-5">
+    <div class="container">
+        <h2 class="text-center mb-5">Nossos Serviços</h2>
+        <div class="row">
+            {% for servico in servicos %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm border-0">
+                    {% if servico.imagem_capa %}
+                    <img src="{{ servico.imagem_capa.url }}" class="card-img-top" alt="{{ servico.nome }}" style="height: 200px; object-fit: cover;">
+                    {% else %}
+                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
+                        <i class="fas fa-utensils fa-3x"></i>
+                    </div>
+                    {% endif %}
+                    <div class="card-body">
+                        <h5 class="card-title">{{ servico.nome }}</h5>
+                        <p class="card-text text-muted">{{ servico.descricao|truncatechars:100 }}</p>
+                        <h6 class="text-primary">A partir de R$ {{ servico.preco_base }}</h6>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Nenhum serviço cadastrado ainda.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section id="portfolio" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-5">Eventos Realizados</h2>
+        <div class="row">
+            {% for evento in eventos %}
+            <div class="col-md-4 mb-4">
+                <div class="card border-0">
+                    <img src="{{ evento.imagem.url }}" class="card-img rounded" alt="{{ evento.titulo }}" style="height: 250px; object-fit: cover;">
+                    <div class="card-img-overlay d-flex align-items-end">
+                        <div class="bg-dark text-white p-2 rounded w-100" style="--bs-bg-opacity: .7;">
+                            <h5 class="card-title m-0">{{ evento.titulo }}</h5>
+                            <small>{{ evento.data_evento|date:"d/m/Y" }}</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% empty %}
+            <div class="col-12 text-center">
+                <p class="text-muted">Confira nosso Instagram para ver fotos recentes.</p>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endblock %}

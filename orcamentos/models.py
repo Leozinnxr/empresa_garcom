@@ -27,14 +27,17 @@ class Orcamento(models.Model):
 
     # Lógica do WhatsApp Dinâmico
     def get_whatsapp_link(self):
-        numero_whatsapp = "5551997509055"
+        numero_whatsapp = "5511999999999"
 
         # Formata a data para dia/mês/ano às Hora:Minuto
         data_formatada = self.data_evento.strftime('%d/%m/%Y às %H:%M')
 
+        # Tratamento seguro caso o serviço tenha sido excluído (seja None)
+        nome_servico = self.servico.nome if self.servico else "Serviço Removido"
+
         texto = (
             f"Olá! Gostaria de falar sobre o orçamento #{self.id}.\n"
-            f"Evento: {self.servico.nome}\n"
+            f"Evento: {nome_servico}\n"
             f"Data: {data_formatada}\n"  # <--- Usa a data formatada
             f"Convidados: {self.numero_convidados}"
         )

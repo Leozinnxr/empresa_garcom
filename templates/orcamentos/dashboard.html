@@ -1,32 +1,65 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container py-5">
-    <h2>Meus Orçamentos</h2>
-    <a href="{% url 'solicitar_orcamento' %}" class="btn btn-success mb-4">+ Novo Orçamento</a>
-    
-    <div class="row">
+<div class="container py-5" style="margin-top: 60px;">
+    <div class="d-flex justify-content-between align-items-center mb-5" data-aos="fade-down">
+        <div>
+            <h2 class="mb-1">Meus Orçamentos</h2>
+            <p class="text-muted">Gerencie suas solicitações e acompanhe o status.</p>
+        </div>
+        <a href="{% url 'solicitar_orcamento' %}" class="btn btn-gold shadow-sm">
+            <i class="fas fa-plus me-2"></i>Novo Pedido
+        </a>
+    </div>
+
+    <div class="row g-4">
         {% for orcamento in orcamentos %}
-        <div class="col-md-6 mb-3">
-            <div class="card shadow-sm">
-                <div class="card-body">
-                    <h5 class="card-title">{{ orcamento.servico.nome }}</h5>
-                    <p class="text-muted">{{ orcamento.data_evento|date:"d/m/Y" }} - {{ orcamento.numero_convidados }} convidados</p>
-                    
-                    <p>Status: 
-                        <span class="badge {% if orcamento.status == 'PENDENTE' %}bg-warning{% elif orcamento.status == 'APROVADO' %}bg-success{% else %}bg-secondary{% endif %}">
+        <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+            <div class="card card-luxury h-100 position-relative">
+                <div class="card-body d-flex flex-column">
+                    <div class="d-flex justify-content-between align-items-start mb-3">
+                        <div class="badge badge-luxury
+                            {% if orcamento.status == 'PENDENTE' %}badge-pending
+                            {% elif orcamento.status == 'APROVADO' %}badge-approved
+                            {% else %}badge-rejected{% endif %}">
                             {{ orcamento.get_status_display }}
-                        </span>
+                        </div>
+                        <small class="text-muted">{{ orcamento.criado_em|date:"d/m" }}</small>
+                    </div>
+
+                    <h5 class="card-title text-white mb-1">{{ orcamento.servico.nome }}</h5>
+                    <p class="text-muted small mb-3">
+                        <i class="far fa-calendar text-warning me-1"></i> {{ orcamento.data_evento|date:"d/m/Y H:i" }}
                     </p>
 
-                    <a href="{{ orcamento.get_whatsapp_link }}" target="_blank" class="btn btn-outline-success btn-sm w-100">
-                        <i class="fab fa-whatsapp"></i> Conversar sobre este pedido
-                    </a>
+                    <div class="bg-dark rounded p-3 mb-4 border border-secondary border-opacity-25">
+                        <div class="d-flex justify-content-between mb-1">
+                            <span class="small text-muted">Convidados:</span>
+                            <span class="small text-white fw-bold">{{ orcamento.numero_convidados }}</span>
+                        </div>
+                        <div class="d-flex justify-content-between">
+                            <span class="small text-muted">ID:</span>
+                            <span class="small text-white fw-bold">#{{ orcamento.id }}</span>
+                        </div>
+                    </div>
+
+                    <div class="mt-auto">
+                        <a href="{{ orcamento.get_whatsapp_link }}" target="_blank" class="btn btn-outline-success w-100 btn-sm rounded-pill">
+                            <i class="fab fa-whatsapp me-2"></i> Negociar / Detalhes
+                        </a>
+                    </div>
                 </div>
             </div>
         </div>
         {% empty %}
-        <p>Nenhum orçamento solicitado ainda.</p>
+        <div class="col-12 text-center py-5">
+            <div class="text-muted opacity-50 mb-3">
+                <i class="far fa-file-alt fa-4x"></i>
+            </div>
+            <h4>Nenhum pedido encontrado</h4>
+            <p class="text-muted mb-4">Você ainda não solicitou nenhum orçamento.</p>
+            <a href="{% url 'solicitar_orcamento' %}" class="btn btn-outline-gold">Criar meu primeiro pedido</a>
+        </div>
         {% endfor %}
     </div>
 </div>

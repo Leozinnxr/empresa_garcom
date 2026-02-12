@@ -1,66 +1,85 @@
 {% extends 'base.html' %}
+{% load static %}
 
 {% block content %}
-<header class="bg-dark text-white text-center py-5" style="background: url('https://source.unsplash.com/1600x900/?catering,waiter') no-repeat center center; background-size: cover;">
-    <div class="container py-5" style="background-color: rgba(0,0,0,0.6); border-radius: 10px;">
-        <h1 class="display-4 fw-bold">Serviço de Garçom Premium</h1>
-        <p class="lead mb-4">Elegância e profissionalismo para tornar seu evento inesquecível.</p>
-        <a href="{% url 'solicitar_orcamento' %}" class="btn btn-lg btn-warning fw-bold">Solicitar Orçamento Grátis</a>
-    </div>
-</header>
-
-<section id="servicos" class="py-5">
-    <div class="container">
-        <h2 class="text-center mb-5">Nossos Serviços</h2>
-        <div class="row">
-            {% for servico in servicos %}
-            <div class="col-md-4 mb-4">
-                <div class="card h-100 shadow-sm border-0">
-                    {% if servico.imagem_capa %}
-                    <img src="{{ servico.imagem_capa.url }}" class="card-img-top" alt="{{ servico.nome }}" style="height: 200px; object-fit: cover;">
-                    {% else %}
-                    <div class="bg-secondary text-white d-flex align-items-center justify-content-center" style="height: 200px;">
-                        <i class="fas fa-utensils fa-3x"></i>
-                    </div>
-                    {% endif %}
-                    <div class="card-body">
-                        <h5 class="card-title">{{ servico.nome }}</h5>
-                        <p class="card-text text-muted">{{ servico.descricao|truncatechars:100 }}</p>
-                        <h6 class="text-primary">A partir de R$ {{ servico.preco_base }}</h6>
-                    </div>
-                </div>
-            </div>
-            {% empty %}
-            <div class="col-12 text-center">
-                <p class="text-muted">Nenhum serviço cadastrado ainda.</p>
-            </div>
-            {% endfor %}
+<!-- Hero Section -->
+<section class="hero-section" style="background-image: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');">
+    <div class="hero-overlay"></div>
+    <div class="hero-content" data-aos="fade-up">
+        <h1 class="display-3 fw-bold mb-4">Serviço de Elite para <br><span class="text-warning">Momentos Inesquecíveis</span></h1>
+        <p class="lead mb-5 text-light">Garçons, bartenders e copeiras treinados para oferecer sofisticação e discrição ao seu evento.</p>
+        <div class="d-flex justify-content-center gap-3">
+            <a href="{% url 'solicitar_orcamento' %}" class="btn btn-gold btn-lg">Solicitar Orçamento</a>
+            <a href="#portfolio" class="btn btn-outline-gold btn-lg">Ver Experiências</a>
         </div>
     </div>
 </section>
 
-<section id="portfolio" class="py-5 bg-light">
-    <div class="container">
-        <h2 class="text-center mb-5">Eventos Realizados</h2>
-        <div class="row">
-            {% for evento in eventos %}
-            <div class="col-md-4 mb-4">
-                <div class="card border-0">
-                    <img src="{{ evento.imagem.url }}" class="card-img rounded" alt="{{ evento.titulo }}" style="height: 250px; object-fit: cover;">
-                    <div class="card-img-overlay d-flex align-items-end">
-                        <div class="bg-dark text-white p-2 rounded w-100" style="--bs-bg-opacity: .7;">
-                            <h5 class="card-title m-0">{{ evento.titulo }}</h5>
-                            <small>{{ evento.data_evento|date:"d/m/Y" }}</small>
+<!-- Services Section -->
+<section id="servicos" class="py-5">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-warning text-uppercase letter-spacing-2">O que oferecemos</h6>
+            <h2 class="display-5">Nossos Serviços</h2>
+            <div class="mx-auto mt-3" style="width: 60px; height: 3px; background-color: var(--color-gold);"></div>
+        </div>
+
+        <div class="row g-4">
+            {% for servico in servicos %}
+            <div class="col-md-4" data-aos="fade-up" data-aos-delay="{{ forloop.counter }}00">
+                <div class="card card-luxury h-100">
+                    <div class="position-relative overflow-hidden" style="height: 220px;">
+                        {% if servico.imagem_capa %}
+                        <img src="{{ servico.imagem_capa.url }}" class="w-100 h-100 object-fit-cover transition-scale" alt="{{ servico.nome }}">
+                        {% else %}
+                        <div class="d-flex align-items-center justify-content-center h-100 bg-dark text-secondary">
+                            <i class="fas fa-utensils fa-3x"></i>
+                        </div>
+                        {% endif %}
+                    </div>
+                    <div class="card-body">
+                        <h4 class="card-title mb-3">{{ servico.nome }}</h4>
+                        <p class="text-muted small mb-4">{{ servico.descricao|truncatechars:90 }}</p>
+                        <div class="d-flex justify-content-between align-items-center mt-auto">
+                            <span class="text-warning fw-bold fs-5">R$ {{ servico.preco_base }}</span>
+                            <a href="{% url 'solicitar_orcamento' %}" class="btn btn-sm btn-outline-light rounded-circle">
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
             </div>
             {% empty %}
-            <div class="col-12 text-center">
-                <p class="text-muted">Confira nosso Instagram para ver fotos recentes.</p>
+            <p class="text-center text-muted">Nenhum serviço disponível no momento.</p>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- Portfolio Section -->
+<section id="portfolio" class="py-5 bg-black">
+    <div class="container py-5">
+        <div class="text-center mb-5" data-aos="fade-up">
+            <h6 class="text-warning text-uppercase">Galeria</h6>
+            <h2 class="display-5">Eventos Recentes</h2>
+        </div>
+
+        <div class="row g-4">
+            {% for evento in eventos %}
+            <div class="col-lg-4 col-md-6" data-aos="zoom-in" data-aos-delay="100">
+                <div class="position-relative rounded-4 overflow-hidden shadow-lg group-hover-zoom" style="height: 300px;">
+                    <img src="{{ evento.imagem.url }}" class="w-100 h-100 object-fit-cover" style="transition: transform 0.5s;" alt="{{ evento.titulo }}">
+                    <div class="position-absolute bottom-0 start-0 w-100 p-4" style="background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);">
+                        <h5 class="text-white mb-1">{{ evento.titulo }}</h5>
+                        <small class="text-warning"><i class="far fa-calendar-alt me-1"></i> {{ evento.data_evento|date:"d M Y" }}</small>
+                    </div>
+                </div>
             </div>
+            {% empty %}
+            <p class="text-center text-muted">Em breve atualizaremos nossa galeria.</p>
             {% endfor %}
         </div>
     </div>
 </section>
 {% endblock %}
+}

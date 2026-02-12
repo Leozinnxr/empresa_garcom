@@ -1,0 +1,33 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <h2>Meus Orçamentos</h2>
+    <a href="{% url 'solicitar_orcamento' %}" class="btn btn-success mb-4">+ Novo Orçamento</a>
+    
+    <div class="row">
+        {% for orcamento in orcamentos %}
+        <div class="col-md-6 mb-3">
+            <div class="card shadow-sm">
+                <div class="card-body">
+                    <h5 class="card-title">{{ orcamento.servico.nome }}</h5>
+                    <p class="text-muted">{{ orcamento.data_evento|date:"d/m/Y" }} - {{ orcamento.numero_convidados }} convidados</p>
+                    
+                    <p>Status: 
+                        <span class="badge {% if orcamento.status == 'PENDENTE' %}bg-warning{% elif orcamento.status == 'APROVADO' %}bg-success{% else %}bg-secondary{% endif %}">
+                            {{ orcamento.get_status_display }}
+                        </span>
+                    </p>
+
+                    <a href="{{ orcamento.get_whatsapp_link }}" target="_blank" class="btn btn-outline-success btn-sm w-100">
+                        <i class="fab fa-whatsapp"></i> Conversar sobre este pedido
+                    </a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Nenhum orçamento solicitado ainda.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

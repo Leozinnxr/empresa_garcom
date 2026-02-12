@@ -32,15 +32,42 @@
     <nav class="navbar navbar-expand-lg navbar-dark bg-dark fixed-top">
         <div class="container">
             <a class="navbar-brand" href="{% url 'home' %}">🥂 Garçom Pro</a>
-            <div class="collapse navbar-collapse">
-                <ul class="navbar-nav ms-auto">
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#servicos">Serviços</a></li>
                     <li class="nav-item"><a class="nav-link" href="{% url 'home' %}#portfolio">Portfólio</a></li>
+
+                    <li class="nav-item">
+                        <a class="btn btn-warning fw-bold text-dark ms-3" href="{% url 'solicitar_orcamento' %}">
+                            Solicitar Orçamento
+                        </a>
+                    </li>
+
                     {% if user.is_authenticated %}
-                        <li class="nav-item"><a class="nav-link btn btn-primary text-white ms-2" href="{% url 'dashboard_cliente' %}">Minha Área</a></li>
-                        <li class="nav-item"><a class="nav-link" href="{% url 'logout' %}">Sair</a></li>
+                        <li class="nav-item dropdown ms-3">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown">
+                                Olá, {{ user.username }}
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="{% url 'dashboard_cliente' %}">Meus Pedidos</a></li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form action="{% url 'logout' %}" method="post">
+                                        {% csrf_token %}
+                                        <button type="submit" class="dropdown-item text-danger">Sair</button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
                     {% else %}
-                        <li class="nav-item"><a class="nav-link btn btn-outline-light ms-2" href="{% url 'login' %}">Login / Cadastro</a></li>
+                        <li class="nav-item ms-3">
+                            <a class="nav-link" href="{% url 'login' %}">Entrar</a>
+                        </li>
                     {% endif %}
                 </ul>
             </div>

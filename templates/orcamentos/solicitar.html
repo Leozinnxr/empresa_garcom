@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-lg border-0">
+                <div class="card-header bg-primary text-white text-center py-3">
+                    <h3 class="mb-0"><i class="fas fa-file-signature"></i> Solicitar Orçamento</h3>
+                </div>
+                <div class="card-body p-4">
+                    <p class="text-muted text-center mb-4">
+                        Preencha os dados abaixo e receberá uma resposta rápida sobre a disponibilidade.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        
+                        <div class="row">
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Serviço Desejado:</label>
+                                {{ form.servico }} 
+                                </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Data do Evento:</label>
+                                {{ form.data_evento }}
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label class="form-label fw-bold">Nº de Convidados:</label>
+                                <input type="number" name="numero_convidados" class="form-control" required>
+                            </div>
+
+                            <div class="col-md-12 mb-3">
+                                <label class="form-label fw-bold">Detalhes Adicionais:</label>
+                                <textarea name="mensagem" class="form-control" rows="4" placeholder="Ex: Preciso de garçons bilíngues..."></textarea>
+                            </div>
+                        </div>
+
+                        <div class="d-grid gap-2 mt-3">
+                            <button type="submit" class="btn btn-success btn-lg">
+                                <i class="fas fa-paper-plane"></i> Enviar Solicitação
+                            </button>
+                            <a href="{% url 'dashboard_cliente' %}" class="btn btn-outline-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

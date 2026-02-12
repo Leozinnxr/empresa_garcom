@@ -2,17 +2,19 @@ from django.views.generic import CreateView, ListView
 from django.contrib.auth.mixins import LoginRequiredMixin
 from django.urls import reverse_lazy
 from .models import Orcamento
-from .forms import OrcamentoForm # Criar forms.py simples com ModelForm
+from .forms import OrcamentoForm
 
 class SolicitarOrcamentoView(LoginRequiredMixin, CreateView):
     model = Orcamento
-    form_class = OrcamentoForm    # <--- Use form_class em vez de fields
+    form_class = OrcamentoForm
     template_name = 'orcamentos/solicitar.html'
     success_url = reverse_lazy('dashboard_cliente')
 
     def form_valid(self, form):
         form.instance.cliente = self.request.user
         return super().form_valid(form)
+
+
 
 class DashboardClienteView(LoginRequiredMixin, ListView):
     model = Orcamento

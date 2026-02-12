@@ -13,7 +13,7 @@ class Orcamento(models.Model):
 
     cliente = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     servico = models.ForeignKey(Servico, on_delete=models.SET_NULL, null=True)
-    data_evento = models.DateField()
+    data_evento = models.DateTimeField()
     numero_convidados = models.PositiveIntegerField()
     mensagem = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='PENDENTE')
@@ -22,13 +22,20 @@ class Orcamento(models.Model):
     def __str__(self):
         return f"Orçamento #{self.id} - {self.cliente.username}"
 
+
+
+
     # Lógica do WhatsApp Dinâmico
     def get_whatsapp_link(self):
-        numero_whatsapp = "5511999999999" # Número da Empresa
+        numero_whatsapp = "5551997509055"
+
+        # Formata a data para dia/mês/ano às Hora:Minuto
+        data_formatada = self.data_evento.strftime('%d/%m/%Y às %H:%M')
+
         texto = (
             f"Olá! Gostaria de falar sobre o orçamento #{self.id}.\n"
             f"Evento: {self.servico.nome}\n"
-            f"Data: {self.data_evento}\n"
+            f"Data: {data_formatada}\n"  # <--- Usa a data formatada
             f"Convidados: {self.numero_convidados}"
         )
         texto_encoded = urllib.parse.quote(texto)

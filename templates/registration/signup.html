@@ -1,30 +1,69 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-6">
-            <div class="card shadow">
-                <div class="card-body">
-                    <h3 class="text-center mb-4">📝 Criar Conta</h3>
-                    <form method="post">
-                        {% csrf_token %}
-                        
-                        {% for field in form %}
-                            <div class="mb-3">
-                                <label class="form-label">{{ field.label }}</label>
-                                {{ field }} {% if field.help_text %}
-                                    <small class="text-muted">{{ field.help_text }}</small>
-                                {% endif %}
-                                {% for error in field.errors %}
-                                    <div class="text-danger small">{{ error }}</div>
-                                {% endfor %}
-                            </div>
-                        {% endfor %}
-
-                        <button type="submit" class="btn btn-success w-100">Cadastrar</button>
-                    </form>
+<div class="container d-flex align-items-center justify-content-center" style="min-height: 85vh; margin-top: 40px;">
+    <div class="col-md-6 col-lg-5" data-aos="fade-up">
+        <div class="card card-luxury shadow-lg border-0">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <h3 class="fw-bold mb-1 text-warning">Criar Conta</h3>
+                    <p class="text-muted small">Junte-se ao Garçom Pro para gerenciar seus eventos.</p>
                 </div>
+
+                <form method="post">
+                    {% csrf_token %}
+
+                    {% if form.non_field_errors %}
+                        <div class="alert alert-danger text-center small py-2 mb-3">
+                            {% for error in form.non_field_errors %}
+                                {{ error }}
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+
+                    {% for field in form %}
+                        <div class="mb-3">
+                            <label class="form-label small text-uppercase fw-bold text-muted" style="font-size: 0.7rem;">
+                                {{ field.label }}
+                            </label>
+
+                            <!-- Renderização Manual para forçar estilo Dark -->
+                            <input
+                                {% if field.field.widget.input_type %}type="{{ field.field.widget.input_type }}"{% else %}type="text"{% endif %}
+                                name="{{ field.name }}"
+                                class="form-control {% if field.errors %}is-invalid{% endif %}"
+                                id="{{ field.id_for_label }}"
+                                {% if field.field.required %}required{% endif %}
+                                placeholder="{{ field.label }}"
+                            >
+
+                            {% if field.help_text %}
+                                <div class="form-text text-muted small" style="font-size: 0.75rem; opacity: 0.7;">
+                                    {{ field.help_text|safe }}
+                                </div>
+                            {% endif %}
+
+                            {% for error in field.errors %}
+                                <div class="invalid-feedback d-block">
+                                    {{ error }}
+                                </div>
+                            {% endfor %}
+                        </div>
+                    {% endfor %}
+
+                    <div class="d-grid gap-2 mt-4">
+                        <button type="submit" class="btn btn-gold btn-lg">
+                            Cadastrar
+                        </button>
+                    </div>
+
+                    <div class="text-center mt-4 border-top border-secondary pt-3">
+                        <small class="text-muted">Já possui uma conta?</small><br>
+                        <a href="{% url 'login' %}" class="text-warning fw-bold small text-decoration-none">
+                            Fazer Login
+                        </a>
+                    </div>
+                </form>
             </div>
         </div>
     </div>

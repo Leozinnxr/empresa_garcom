@@ -1,48 +1,57 @@
 {% extends 'base.html' %}
 
 {% block content %}
-<div class="container py-5">
+<div class="container py-5" style="margin-top: 60px;">
     <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="card shadow-lg border-0">
-                <div class="card-header bg-primary text-white text-center py-3">
-                    <h3 class="mb-0"><i class="fas fa-file-signature"></i> Solicitar Orçamento</h3>
-                </div>
-                <div class="card-body p-4">
-                    <p class="text-muted text-center mb-4">
-                        Preencha os dados abaixo e receberá uma resposta rápida sobre a disponibilidade.
-                    </p>
+        <div class="col-lg-8" data-aos="fade-up">
+            <div class="card card-luxury border-0 shadow-lg">
+                <div class="card-body p-5">
+                    <div class="text-center mb-5">
+                        <h2 class="text-warning mb-3">Planeje seu Evento</h2>
+                        <p class="text-muted">Preencha os detalhes abaixo para receber uma proposta personalizada.</p>
+                    </div>
 
                     <form method="post">
                         {% csrf_token %}
-                        
-                        <div class="row">
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label fw-bold">Serviço Desejado:</label>
-                                {{ form.servico }} 
-                                </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Data do Evento:</label>
+                        <!-- Tratamento de Erros Geral -->
+                        {% if form.errors %}
+                            <div class="alert alert-danger mb-4">
+                                Corrija os erros abaixo.
+                            </div>
+                        {% endif %}
+
+                        <div class="row g-4">
+                            <div class="col-md-12">
+                                <label class="form-label text-light small text-uppercase fw-bold ls-1">Serviço Desejado</label>
+                                {{ form.servico }}
+                                {% if form.servico.errors %}<div class="text-danger small mt-1">{{ form.servico.errors }}</div>{% endif %}
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label text-light small text-uppercase fw-bold ls-1">Data e Hora</label>
                                 {{ form.data_evento }}
+                                {% if form.data_evento.errors %}<div class="text-danger small mt-1">{{ form.data_evento.errors }}</div>{% endif %}
                             </div>
 
-                            <div class="col-md-6 mb-3">
-                                <label class="form-label fw-bold">Nº de Convidados:</label>
-                                <input type="number" name="numero_convidados" class="form-control" required>
+                            <div class="col-md-6">
+                                <label class="form-label text-light small text-uppercase fw-bold ls-1">Nº de Convidados</label>
+                                {{ form.numero_convidados }}
+                                {% if form.numero_convidados.errors %}<div class="text-danger small mt-1">{{ form.numero_convidados.errors }}</div>{% endif %}
                             </div>
 
-                            <div class="col-md-12 mb-3">
-                                <label class="form-label fw-bold">Detalhes Adicionais:</label>
-                                <textarea name="mensagem" class="form-control" rows="4" placeholder="Ex: Preciso de garçons bilíngues..."></textarea>
+                            <div class="col-md-12">
+                                <label class="form-label text-light small text-uppercase fw-bold ls-1">Mensagem / Observações</label>
+                                {{ form.mensagem }}
+                                <small class="text-muted">Descreva traje, localização exata ou necessidades especiais.</small>
                             </div>
                         </div>
 
-                        <div class="d-grid gap-2 mt-3">
-                            <button type="submit" class="btn btn-success btn-lg">
-                                <i class="fas fa-paper-plane"></i> Enviar Solicitação
+                        <div class="d-grid gap-2 mt-5">
+                            <button type="submit" class="btn btn-gold btn-lg py-3">
+                                Enviar Solicitação
                             </button>
-                            <a href="{% url 'dashboard_cliente' %}" class="btn btn-outline-secondary">Cancelar</a>
+                            <a href="{% url 'dashboard_cliente' %}" class="btn btn-outline-secondary btn-sm border-0">Cancelar</a>
                         </div>
                     </form>
                 </div>

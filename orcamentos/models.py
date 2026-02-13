@@ -1,7 +1,9 @@
+from django.core.exceptions import ValidationError
 from django.db import models
 from django.conf import settings
 from servicos.models import Servico
 import urllib.parse
+from django.utils import timezone
 
 class Orcamento(models.Model):
     STATUS_CHOICES = (
@@ -13,16 +15,22 @@ class Orcamento(models.Model):
 
     cliente = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE)
     servico = models.ForeignKey(Servico, on_delete=models.SET_NULL, null=True)
-    data_evento = models.DateTimeField()
+    data_evento = models.DateTimeField(editable=True)
     numero_convidados = models.PositiveIntegerField()
     mensagem = models.TextField(blank=True)
     status = models.CharField(max_length=10, choices=STATUS_CHOICES, default='PENDENTE')
     criado_em = models.DateTimeField(auto_now_add=True)
 
+    def clean(self):
+        today = timezone.now()
+
+        if self.data_evento < today:
+            raise ValidationError({
+                'data_evento': 'A data do evento deve ser maior que a data atual',
+            })
+
     def __str__(self):
         return f"Orçamento #{self.id} - {self.cliente.username}"
-
-
 
 
     # Lógica do WhatsApp Dinâmico

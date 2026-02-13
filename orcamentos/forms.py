@@ -1,4 +1,6 @@
 from django import forms
+from django.utils import timezone
+
 from .models import Orcamento
 
 class OrcamentoForm(forms.ModelForm):
@@ -23,6 +25,16 @@ class OrcamentoForm(forms.ModelForm):
                 'placeholder': 'Descreva detalhes especiais para seu evento...'
             }),
         }
+
+    def clean(self):
+        cleaned_data = super().clean()
+        data_evento = cleaned_data.get("data_evento")
+
+        if data_evento and data_evento < timezone.now():
+            raise forms.ValidationError("A data não pode estar no passado.")
+
+        return cleaned_data
+
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)

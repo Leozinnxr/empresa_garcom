@@ -35,7 +35,7 @@ class Orcamento(models.Model):
 
     # Lógica do WhatsApp Dinâmico
     def get_whatsapp_link(self):
-        numero_whatsapp = "5511999999999"
+        numero_whatsapp = "5551997509055"
 
         # Formata a data para dia/mês/ano às Hora:Minuto
         data_formatada = self.data_evento.strftime('%d/%m/%Y às %H:%M')

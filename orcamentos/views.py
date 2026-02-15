@@ -1,7 +1,10 @@
-from django.views.generic import CreateView, ListView
+from django.views.generic import CreateView, ListView, View
 from django.contrib.auth.mixins import LoginRequiredMixin
-from django.contrib.messages.views import SuccessMessageMixin # Import necessário
+from django.contrib.messages.views import SuccessMessageMixin
+from django.contrib import messages
+from django.shortcuts import get_object_or_404, redirect
 from django.urls import reverse_lazy
+from django.http import HttpResponseForbidden
 from .models import Orcamento
 from .forms import OrcamentoForm
 
@@ -22,5 +25,18 @@ class DashboardClienteView(LoginRequiredMixin, ListView):
     context_object_name = 'orcamentos'
 
     def get_queryset(self):
-        # Otimização com select_related para evitar queries N+1 no template
         return Orcamento.objects.filter(cliente=self.request.user).select_related('servico').order_by('-criado_em')
+
+
+class OrcamentoDeleteView(LoginRequiredMixin, View):
+    """Delete a budget. Only the owner can delete. POST only."""
+    http_method_names = ['post']
+
+    def post(self, request, pk):
+        orcamento = get_object_or_404(Orcamento, pk=pk)
+        if orcamento.cliente_id != request.user.id:
+            messages.error(request, 'Você não tem permissão para excluir este orçamento.')
+            return redirect('dashboard_cliente')
+        orcamento.delete()
+        messages.success(request, 'Orçamento excluído com sucesso.')
+        return redirect('dashboard_cliente')
